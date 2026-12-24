@@ -10,8 +10,9 @@
   /* SPACING: change these numbers. Bigger = further apart, 0px = touching, negative = overlapping. */
   :root {
     --title-gap: 12px;    /* "goose potluck" to the top of the party hat */
-    --credit-gap: 1px;    /* "coming soon" to the credit line */
-    --soon-gap: 15px;     /* last pencil strokes to "coming soon" */
+    --credit-gap: 8px;    /* last pencil strokes to the credit line */
+    --soon-gap: 18px;     /* credit line to "coming soon" */
+
     /* Drawing height: fits the screen, and never wider than a phone. */
     --drawing-h: min(100vh - 140px, (100vw - 48px) * 2069 / 1400);
   }
@@ -45,11 +46,11 @@
     /* The image has blank paper above the hat (2% of its height) and below the
        last strokes (7%). These margins cancel it, so the gaps start at the ink. */
     margin-top: calc(var(--title-gap) - var(--drawing-h) * 0.02);
-    margin-bottom: calc(var(--soon-gap) - var(--drawing-h) * 0.07);
+    margin-bottom: calc(var(--credit-gap) - var(--drawing-h) * 0.07);
     filter: brightness(1.04); /* lifts the scanned paper to pure white */
   }
-  .soon { font-size: 18px; }
-  .credit { margin-top: var(--credit-gap); font-size: 12px; color: #666666; }
+  .credit { font-size: 12px; color: #666666; }
+  .soon { margin-top: var(--soon-gap); font-size: 18px; }
 </style>
 </head>
 <body>
