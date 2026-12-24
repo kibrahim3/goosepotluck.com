@@ -1,7 +1,7 @@
 # DECISIONS.md
 
 ## Current State
-- **site**: coming-soon page in `docs/index.html` (drawing, lowercase text, monospace font); real content pending.
+- **site**: coming-soon page in `docs/index.html` (drawing by Marco Conati with credit line, lowercase text, monospace font; spacing set by the `--*-gap` values at the top of the CSS); real content pending.
 - **hosting**: GitHub Pages, `main` branch, `docs/` folder, custom domain goosepotluck.com. DNS at Porkbun.
 
 ## Directory Structure
@@ -25,3 +25,4 @@
 - **2026-12-23 -- [home] -- Kyrellos** Coming-soon page: Marco McAllister drawing with "goose potluck" above and "coming soon" below, all lowercase. Font is the system monospace stack used by the live pages of kyrellos.com (not the Fraunces/Space Grotesk set in its style guide, which is only used in mockups). White background so the drawing blends in.
 - **2026-12-23 -- [assets] -- Kyrellos** Only a 1400 px copy of the drawing is committed; the 13076 x 19330 original stays in `art/`, gitignored, to keep the repo small and the full-resolution art unpublished.
 - **2026-12-23 -- [docs] -- Kyrellos** Added `AGENTS.md` so every contributor's agent keeps this log in one format, with the contributor's name on each entry. Existing entries were labeled to match.
+- **2026-12-23 -- [home] -- Kyrellos** Added the credit line "drawing by marco conati". This corrects the earlier entry that named the artist as Marco McAllister, which was inferred from the file name. Text gaps are now measured from the drawn lines, not the image edge: the CSS cancels the blank paper in the image (2% above, 7% below), so re-measure those numbers if the drawing is replaced.

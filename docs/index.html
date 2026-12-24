@@ -7,6 +7,19 @@
 <meta name="color-scheme" content="light">
 <meta name="theme-color" content="#ffffff">
 <style>
+  /* SPACING: change these numbers. Bigger = further apart, 0px = touching, negative = overlapping. */
+  :root {
+    --title-gap: 12px;    /* "goose potluck" to the top of the party hat */
+    --soon-gap: 12px;     /* last pencil strokes to "coming soon" */
+    --credit-gap: 8px;    /* "coming soon" to the credit line */
+
+    /* Drawing height: fits the screen, and never wider than a phone. */
+    --drawing-h: min(100vh - 140px, (100vw - 48px) * 2069 / 1400);
+  }
+  @supports (height: 100svh) {
+    :root { --drawing-h: min(100svh - 140px, (100vw - 48px) * 2069 / 1400); }
+  }
+
   /* Same monospace font as kyrellos.com. White page so the drawing has no visible edge. */
   body {
     margin: 0;
@@ -16,31 +29,34 @@
     flex-direction: column;
     align-items: center;
     justify-content: center;
-    gap: 20px;
     padding: 24px;
     box-sizing: border-box;
     text-align: center;
     background: #ffffff;
     color: #000000;
-    font: 15px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    font: 15px/1 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
     letter-spacing: 0.04em;
   }
-  h1 { margin: 0; font-size: clamp(24px, 6vw, 36px); font-weight: 400; line-height: 1.2; }
-  p { margin: 0; font-size: 18px; }
+  h1, p { margin: 0; position: relative; z-index: 1; }
+  h1 { font-size: clamp(24px, 6vw, 36px); font-weight: 400; }
   img {
     display: block;
+    height: var(--drawing-h);
     width: auto;
-    height: auto;
+    /* The image has blank paper above the hat (2% of its height) and below the
+       last strokes (7%). These margins cancel it, so the gaps start at the ink. */
+    margin-top: calc(var(--title-gap) - var(--drawing-h) * 0.02);
+    margin-bottom: calc(var(--soon-gap) - var(--drawing-h) * 0.07);
     filter: brightness(1.04); /* lifts the scanned paper to pure white */
-    max-width: 100%;
-    max-height: calc(100vh - 170px);
-    max-height: calc(100svh - 170px);
   }
+  .soon { font-size: 18px; }
+  .credit { margin-top: var(--credit-gap); font-size: 12px; color: #666666; }
 </style>
 </head>
 <body>
   <h1>goose potluck</h1>
   <img src="marco-mcallister-drawing.jpg" width="1400" height="2069" alt="Ink drawing of a two-story building with a tree beside it, wearing a pink and red striped party hat">
-  <p>coming soon</p>
+  <p class="soon">coming soon</p>
+  <p class="credit">drawing by marco conati</p>
 </body>
 </html>
