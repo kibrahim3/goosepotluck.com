@@ -3,28 +3,44 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Goose Potluck</title>
+<title>goose potluck</title>
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#ffffff">
 <style>
+  /* Same monospace font as kyrellos.com. White page so the drawing has no visible edge. */
   body {
     margin: 0;
     min-height: 100vh;
-    display: grid;
-    place-content: center;
+    min-height: 100svh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 20px;
     padding: 24px;
     box-sizing: border-box;
     text-align: center;
-    background: #17493d;
-    color: #ffffff;
-    font-family: Georgia, "Times New Roman", serif;
+    background: #ffffff;
+    color: #000000;
+    font: 15px/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+    letter-spacing: 0.04em;
   }
-  h1 { margin: 0; font-size: clamp(2.5rem, 10vw, 6rem); font-weight: 400; line-height: 1; }
-  p { margin: 1.25rem 0 0; font-size: 1.125rem; }
+  h1 { margin: 0; font-size: clamp(24px, 6vw, 36px); font-weight: 400; line-height: 1.2; }
+  p { margin: 0; font-size: 18px; }
+  img {
+    display: block;
+    width: auto;
+    height: auto;
+    filter: brightness(1.04); /* lifts the scanned paper to pure white */
+    max-width: 100%;
+    max-height: calc(100vh - 170px);
+    max-height: calc(100svh - 170px);
+  }
 </style>
 </head>
 <body>
-<main>
-  <h1>Goose Potluck</h1>
-  <p>Coming soon.</p>
-</main>
+  <h1>goose potluck</h1>
+  <img src="marco-mcallister-drawing.jpg" width="1400" height="2069" alt="Ink drawing of a two-story building with a tree beside it, wearing a pink and red striped party hat">
+  <p>coming soon</p>
 </body>
 </html>
